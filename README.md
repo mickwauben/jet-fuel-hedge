@@ -26,11 +26,11 @@ In this project I analysed how effective it is to hedge jet fuel with Brent. Air
 - **Correlation (ρ):** how strongly ΔS and ΔF move together, from −1 to 1.
 - **Optimal hedge ratio (h\*):** h\* = ρ·σS/σF = Cov(ΔS, ΔF)/Var(ΔF). The number of units of Brent per unit of jet fuel that minimises the variance of the hedged position. It equals the slope (β) of an OLS regression of ΔS on ΔF.
 - **Hedge effectiveness:** the share of the variance that the hedge removes. In-sample this is ρ²; out-of-sample it is 1 − Var(ΔS − h·ΔF) / Var(ΔS).
-- **Risk:** the standard deviation of the weekly change in the position, with or without a hedge, in \$/gallon.
+- **Risk:** the standard deviation of the weekly change in the position, with or without a hedge, in <span>$</span>/gallon.
 
 ## Data
 
-I used daily FRED series for Brent crude oil [3] and U.S. Gulf Coast kerosene-type jet fuel [4], from 1990 to 2026. Jet fuel is quoted in \$/gallon and Brent in \$/barrel, so I divided Brent by 42 (one barrel holds 42 gallons) to put both prices in the same unit.
+I used daily FRED series for Brent crude oil [3] and U.S. Gulf Coast kerosene-type jet fuel [4], from 1990 to 2026. Jet fuel is quoted in <span>$</span>/gallon and Brent in <span>$</span>/barrel, so I divided Brent by 42 (one barrel holds 42 gallons) to put both prices in the same unit.
 
 I then converted the daily data to weekly data, using the last price of each week (Friday). There are three reasons for this. First, Brent is a European price and jet fuel an American one, so on a given day they are not set at the same moment; over a week this timing difference disappears. Second, the U.S. and the U.K. have different holidays, which creates missing days. Third, airlines do not adjust their hedges every day, so a weekly horizon is closer to practice. Earlier research on jet fuel cross hedging also found that a weekly horizon gives the highest hedge effectiveness [5].
 
@@ -40,7 +40,7 @@ The weeks with missing prices (mostly in the 1990s) were removed after calculati
 
 All statistics are calculated with one function, `hedge_stats`, which returns σS, σF, ρ, h\* and the effectiveness for any period, following Hull [2].
 
-1. **In-sample analysis.** I calculated the hedge statistics for three periods (1990–2009, 2010–2018 and 2019–2026) and for the full sample. To correct for price levels, I repeated this with weekly percentage changes instead of changes in \$/gallon. As a check, I estimated an OLS regression of ΔS on ΔF: its slope (β = 1.007) equals h\*, which confirms the calculation.
+1. **In-sample analysis.** I calculated the hedge statistics for three periods (1990–2009, 2010–2018 and 2019–2026) and for the full sample. To correct for price levels, I repeated this with weekly percentage changes instead of changes in <span>$</span>/gallon. As a check, I estimated an OLS regression of ΔS on ΔF: its slope (β = 1.007) equals h\*, which confirms the calculation.
 2. **Out-of-sample test.** Results are always better in hindsight, so I tested whether the hedge also works when the ratio has to be set in advance. I compared three strategies over 2019–2026: no hedge, a fixed hedge ratio estimated on 2010–2018, and a rolling hedge ratio re-estimated each week over the previous 52 weeks. The rolling ratio is lagged by one week so that no future data is used.
 3. **Crisis analysis.** I calculated the hedge effectiveness per year, related it to the volatility of the basis, and investigated the years with the lowest effectiveness (see Crisis analysis).
 
@@ -48,16 +48,16 @@ All statistics are calculated with one function, `hedge_stats`, which returns σ
 
 All tables and figures are saved in the folders `results` and `figures`. The most important ones are shown below.
 
-![jet fuel and Brent prices (\$/gallon), 1990–2026](figures/prices.png)
+![jet fuel and Brent prices (dollars per gallon), 1990–2026](figures/prices.png)
 
 The two prices move largely together, which is why the cross hedge works. The gap between them is the basis.
 
-### In-sample hedge statistics (weekly changes in \$/gallon)
+### In-sample hedge statistics (weekly changes in <span>$</span>/gallon)
 
 | | 1990–2009 | 2010–2018 | 2019–2026 | Overall |
 |---|---|---|---|---|
-| σS (\$/gal) | 0.106 | 0.082 | 0.200 | 0.129 |
-| σF (\$/gal) | 0.053 | 0.070 | 0.119 | 0.077 |
+| σS (<span>$</span>/gal) | 0.106 | 0.082 | 0.200 | 0.129 |
+| σF (<span>$</span>/gal) | 0.053 | 0.070 | 0.119 | 0.077 |
 | Correlation ρ | 0.44 | 0.80 | 0.65 | 0.60 |
 | Optimal hedge ratio h\* | 0.89 | 0.94 | 1.09 | 1.01 |
 | Effectiveness | 19.7% | 64.4% | 42.3% | 36.3% |
@@ -67,11 +67,11 @@ The two prices move largely together, which is why the cross hedge works. The ga
 
 The effectiveness varies strongly between periods, so the relationship between jet fuel and Brent is not constant. The optimal hedge ratio, however, stays close to 1.
 
-Measured in percentage changes, effectiveness is higher and more stable across periods (42%, 59% and 55%, and 49% overall). This suggests that the weak dollar results before 2010 are partly driven by price levels: a dollar move means something different at \$0.60 per gallon than at \$3. The dollar results remain the relevant measure for an airline, which wants to hedge its fuel costs in dollars and calculates the number of contracts with the dollar hedge ratio.
+Measured in percentage changes, effectiveness is higher and more stable across periods (42%, 59% and 55%, and 49% overall). This suggests that the weak dollar results before 2010 are partly driven by price levels: a dollar move means something different at <span>$</span>0.60 per gallon than at <span>$</span>3. The dollar results remain the relevant measure for an airline, which wants to hedge its fuel costs in dollars and calculates the number of contracts with the dollar hedge ratio.
 
 ### Out-of-sample test (estimated on 2010–2018, tested on 2019–2026)
 
-| Strategy | Effectiveness | Risk (\$/gal per week) |
+| Strategy | Effectiveness | Risk (<span>$</span>/gal per week) |
 |---|---|---|
 | No hedge | – | 0.200 |
 | Fixed hedge | 41.5% | 0.153 |
@@ -117,6 +117,8 @@ To check whether every crisis hurts the hedge, I added the Covid crisis of 2020 
 ### Conclusion
 
 During the hurricanes, the correlation between jet fuel and Brent collapsed and the hedge removed almost no risk. These were refining shocks: refineries on the Gulf Coast shut down, so jet fuel prices rose while crude oil was hardly affected. In 2022 the effectiveness roughly halved, because the shortage of middle distillates raised refining margins for most of the year. Covid shows the opposite: the shock hit crude oil and jet fuel demand at the same time, so both prices fell together and the effectiveness even increased. The hedge therefore fails mainly when a crisis hits the refining process, not when it hits the oil price.
+
+The most recent spike, in 2026, is an interesting exception. After the Strait of Hormuz closed on 28 February 2026, U.S. Gulf Coast jet fuel prices roughly doubled and the refining margin for jet fuel rose from <span>$</span>0.42 to <span>$</span>1.25 per gallon [10]. Even so, the yearly effectiveness was still 53%, close to the median. Unlike the hurricanes, this was also a crude oil shock: Brent moved more in 2026 than in any other year of the sample, so a large part of the jet fuel price movement could still be hedged. This fits the earlier point that the same basis movement matters less when prices swing strongly anyway. Because 2026 is not yet complete, I did not include it in the crisis table.
 
 Because the crisis windows contain only 12–14 weeks, the crisis estimates should be read as indicative rather than precise. A hedge ratio of −0.47 for Ike, for example, should not be taken literally, but the collapse of the correlation is clear.
 
@@ -164,3 +166,5 @@ Requirements: Python with pandas, numpy and matplotlib.
 [8] U.S. Energy Information Administration (11 September 2017). Hurricane Harvey caused U.S. Gulf Coast refinery runs to drop, gasoline prices to rise. Today in Energy. https://www.eia.gov/todayinenergy/detail.php?id=32852
 
 [9] International Energy Agency (2022). Oil Market Report – June 2022. https://www.iea.org/reports/oil-market-report-june-2022
+
+[10] U.S. Energy Information Administration (8 June 2026). U.S. jet fuel production rises after prices doubled in March. Today in Energy. https://www.eia.gov/todayinenergy/detail.php?id=67764
